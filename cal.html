@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mr.Nasser - ClassWiz fx-991EX</title>
+    <style>
+        /* === RESET & BASE === */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #1f2937 0%, #090d16 100%);
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 10px 8px 24px 8px;
+        }
+
+        /* === CARBON-FIBER CASIO CLASSWIZ BODY === */
+        .calc-shell {
+            width: 100%;
+            max-width: 410px;
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.035) 25%, transparent 25%) -5px 0,
+                linear-gradient(225deg, rgba(255,255,255,0.035) 25%, transparent 25%) -5px 0,
+                linear-gradient(315deg, rgba(255,255,255,0.025) 25%, transparent 25%),
+                linear-gradient(45deg, rgba(255,255,255,0.025) 25%, transparent 25%),
+                linear-gradient(180deg, #222731 0%, #161920 100%);
+            background-size: 10px 10px, 10px 10px, 10px 10px, 10px 10px, 100% 100%;
+            border-radius: 24px;
+            padding: 14px 12px 16px 12px;
+            border: 1.5px solid #353c49;
+            box-shadow:
+                0 24px 50px rgba(0, 0, 0, 0.8),
+                inset 0 1px 1px rgba(255, 255, 255, 0.14);
+        }
+
+        /* === TOP BEZEL: BRANDING & SOLAR STRIP === */
+        .top-bezel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px 10px 4px;
+        }
+        .brand-left {
+            font-size: 0.98rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: #d8dee9;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+        }
+        .bezel-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .brand-right {
+            text-align: right;
+            line-height: 1.1;
+        }
+        .brand-cw {
+            font-size: 0.64rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #94a3b8;
+        }
+        .brand-model {
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+        .solar-strip {
+            width: 58px;
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                #2c1b12,
+                #2c1b12 13px,
+                #180e08 13px,
+                #180e08 15px
+            );
+            border: 1.5px solid #475569;
+            border-radius: 4px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.85);
+        }
+
+        /* === LCD SCREEN === */
+        .lcd-bezel {
+            background: #0d1016;
+            border-radius: 12px;
+            padding: 7px;
+            border: 1.5px solid #353c49;
+            box-shadow: inset 0 3px 8px rgba(0,0,0,0.9);
+            margin-bottom: 12px;
+        }
+        .lcd-screen {
+            background: linear-gradient(180deg, #dce3d5 0%, #cdd7c5 100%);
+            border-radius: 7px;
+            padding: 7px 10px;
+            color: #1a2417;
+            min-height: 112px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.18);
+            border: 1px solid #8a9981;
+        }
+        .lcd-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.64rem;
+            font-weight: 800;
+            border-bottom: 1px solid rgba(26,36,23,0.16);
+            padding-bottom: 3px;
+            margin-bottom: 4px;
+        }
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .lcd-badge {
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        .badge-shift {
+            background: #1a2417;
+            color: #fbbf24;
+            visibility: hidden;
+        }
+        .badge-shift.active {
+            visibility: visible;
+        }
+        .badge-dr {
+            background: rgba(26,36,23,0.14);
+            color: #1a2417;
+            border: 1px solid rgba(26,36,23,0.3);
+        }
+        .badge-mode {
+            color: #1a2417;
+            letter-spacing: 0.5px;
+        }
+        .status-right {
+            font-size: 0.62rem;
+            color: #2f4229;
+            font-weight: 700;
+        }
+        .expr-line {
+            font-family: "Courier New", Consolas, monospace;
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: #1a2417;
+            min-height: 30px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+        .result-line {
+            font-family: "Courier New", Consolas, monospace;
+            font-size: 1.38rem;
+            font-weight: 800;
+            color: #0f160d;
+            min-height: 34px;
+            text-align: right;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .result-error {
+            color: #991b1b !important;
+            font-size: 1.02rem !important;
+        }
+
+        /* Natural Textbook Display */
+        .expr-line sup, .result-line sup {
+            font-size: 0.65em;
+            vertical-align: super;
+            line-height: 0;
+        }
+        .v-frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 2px;
+            font-size: 0.78em;
+            line-height: 1.05;
+        }
+        .v-frac .v-num {
+            border-bottom: 1.6px solid currentColor;
+            padding: 0 4px 1px 4px;
+            min-width: 12px;
+            text-align: center;
+        }
+        .v-frac .v-den {
+            padding: 1px 4px 0 4px;
+            min-width: 12px;
+            text-align: center;
+        }
+        .expr-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.08em;
+            background: #1a2417;
+            margin: 0 1px;
+            animation: blink 1s steps(2, start) infinite;
+        }
+        @keyframes blink {
+            to { visibility: hidden; }
+        }
+
+        /* === VIEWS (COMP / GRAPH / MATRIX) === */
+        .view-pane { display: none; }
+        .view-pane.active { display: block; }
+
+        /* === INLINE SUB-PANELS (Definite Integral & Deriv at Point) === */
+        .sub-panel {
+            background: #131822;
+            border: 1px solid #38bdf8;
+            border-radius: 9px;
+            padding: 8px;
+            margin-top: 7px;
+            display: none;
+        }
+        .sub-panel.open { display: block; }
+        .sub-panel-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .sub-panel-close {
+            background: rgba(239,68,68,0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239,68,68,0.35);
+            border-radius: 5px;
+            padding: 1px 7px;
+            font-size: 0.64rem;
+            cursor: pointer;
+        }
+        .sub-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .sub-row label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #93c5fd;
+            min-width: 28px;
+        }
+        .sub-row input {
+            flex: 1;
+            min-width: 0;
+            background: #0b0e14;
+            border: 1px solid #3f4859;
+            border-radius: 5px;
+            color: #fff;
+            padding: 5px 7px;
+            font-size: 0.78rem;
+            font-family: monospace;
+        }
+        .sub-go {
+            width: 100%;
+            background: linear-gradient(180deg, #059669 0%, #047857 100%);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* === GRAPH MODE === */
+        .graph-bar {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .graph-in {
+            flex: 1;
+            min-width: 0;
+            background: #0d1016;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+        .graph-sm {
+            background: #2c3442;
+            color: #f8fafc;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .graph-wrap {
+            background: #f8fafc;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1px solid #64748b;
+        }
+        #graphCanvas {
+            display: block;
+            width: 100%;
+            height: 205px;
+            touch-action: none;
+        }
+        .vertex-bar {
+            margin-top: 6px;
+            background: #1a202c;
+            border: 1px solid #353c49;
+            border-radius: 7px;
+            padding: 5px 9px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            direction: rtl;
+        }
+        .vertex-val {
+            font-family: monospace;
+            font-weight: 800;
+            color: #fbbf24;
+            direction: ltr;
+        }
+
+        /* === MATRIX MODE === */
+        .mat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+        .mat-title {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #fbbf24;
+        }
+        .mat-sz-btn {
+            border: 1px solid #475569;
+            background: #1e2430;
+            color: #cbd5e1;
+            border-radius: 5px;
+            padding: 2px 9px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .mat-sz-btn.active {
+            background: #f59e0b;
+            color: #0f172a;
+            border-color: #fbbf24;
+        }
+        .mat-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+        .mat-card {
+            background: #181d27;
+            border: 1px solid #353c49;
+            border-radius: 7px;
+            padding: 5px;
+        }
+        .mat-card-lbl {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .mat-grid-in {
+            display: grid;
+            gap: 3px;
+        }
+        .mat-cell {
+            width: 100%;
+            min-width: 0;
+            background: #0d1016;
+            border: 1px solid #3f4859;
+            border-radius: 4px;
+            color: #fff;
+            text-align: center;
+            padding: 4px 1px;
+            font-size: 0.76rem;
+            font-family: monospace;
+        }
+        .mat-ops {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            margin-bottom: 6px;
+        }
+        .mat-op {
+            background: #2b3240;
+            color: #f1f5f9;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            padding: 6px 2px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .mat-op.gold { color: #fbbf24; }
+        .mat-op.blue { background: #1d4ed8; border-color: #3b82f6; }
+        .mat-op.sd { background: #b45309; color: #fef3c7; border-color: #f59e0b; }
+        .mat-lcd {
+            background: linear-gradient(180deg, #dce3d5 0%, #cdd7c5 100%);
+            border-radius: 7px;
+            padding: 7px;
+            min-height: 70px;
+            color: #1a2417;
+            border: 1px solid #8a9981;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: auto;
+        }
+        .mat-res-lbl {
+            align-self: flex-start;
+            font-size: 0.65rem;
+            font-weight: 800;
+            color: #2f4229;
+            margin-bottom: 3px;
+        }
+        .mat-bracket {
+            display: inline-flex;
+            position: relative;
+            padding: 3px 9px;
+        }
+        .mat-bracket::before,
+        .mat-bracket::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 5px;
+            border: 2px solid #1a2417;
+        }
+        .mat-bracket::before { left: 0; border-right: none; border-radius: 3px 0 0 3px; }
+        .mat-bracket::after  { right: 0; border-left: none; border-radius: 0 3px 3px 0; }
+        .mat-grid-out {
+            display: grid;
+            gap: 5px 12px;
+            align-items: center;
+            justify-items: center;
+            font-family: monospace;
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        /* === CONTROL ROW (SHIFT, ALPHA/D-R, REPLAY D-PAD, MODE, ON) === */
+        .control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2px 4px 10px 4px;
+            gap: 6px;
+        }
+        .ctrl-pair {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .round-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        .round-lbl {
+            font-size: 0.54rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .lbl-gold { color: #fbbf24; }
+        .lbl-cyan { color: #38bdf8; }
+        .lbl-silver { color: #cbd5e1; }
+        .round-btn {
+            width: 34px;
+            height: 22px;
+            border-radius: 12px;
+            border: 1px solid #475569;
+            background: linear-gradient(180deg, #4b5563 0%, #2b313c 100%);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: transform 0.08s ease;
+        }
+        .round-btn:active { transform: translateY(1.5px); }
+        .round-btn.shift-active {
+            background: linear-gradient(180deg, #fbbf24 0%, #b45309 100%);
+            border-color: #fde68a;
+            box-shadow: 0 0 10px rgba(251,191,36,0.75);
+        }
+
+        /* Metallic Circular 4-Way REPLAY D-Pad */
+        .dpad {
+            position: relative;
+            width: 86px;
+            height: 62px;
+            border-radius: 31px;
+            background: linear-gradient(145deg, #e2e8f0 0%, #94a3b8 48%, #475569 100%);
+            padding: 3px;
+            box-shadow:
+                0 4px 10px rgba(0,0,0,0.7),
+                inset 0 2px 2px rgba(255,255,255,0.6);
+            flex-shrink: 0;
+        }
+        .dpad-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 28px;
+            background: radial-gradient(circle at 50% 35%, #374151 0%, #1f2937 70%, #111827 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .dpad-txt {
+            font-size: 0.44rem;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+        .dpad-arrow {
+            position: absolute;
+            border: none;
+            background: transparent;
+            color: #e2e8f0;
+            font-size: 0.68rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dpad-arrow:active {
+            background: rgba(56,189,248,0.28);
+            color: #38bdf8;
+        }
+        .dp-up    { top: 0; left: 26%; right: 26%; height: 35%; }
+        .dp-down  { bottom: 0; left: 26%; right: 26%; height: 35%; }
+        .dp-left  { left: 0; top: 20%; bottom: 20%; width: 32%; }
+        .dp-right { right: 0; top: 20%; bottom: 20%; width: 32%; }
+
+        /* === SCIENTIFIC FUNCTION GRID (6 cols x 4 rows, ZERO duplicates) === */
+        .sci-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        .key-cell {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .key-hint {
+            font-size: 0.52rem;
+            font-weight: 700;
+            color: #fbbf24;
+            text-align: center;
+            min-height: 11px;
+            line-height: 11px;
+            margin-bottom: 1.5px;
+            white-space: nowrap;
+        }
+        .sci-btn {
+            min-height: 29px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(180deg, #2b323e 0%, #1c212a 100%);
+            color: #f1f5f9;
+            font-size: 0.7rem;
+            font-weight: 700;
+            box-shadow: 0 2.5px 0 #0c0e12;
+            cursor: pointer;
+            transition: transform 0.07s ease, filter 0.08s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 2px;
+        }
+        .sci-btn:active {
+            transform: translateY(1.5px);
+            filter: brightness(0.92);
+        }
+        .sci-btn.hi-blue { color: #93c5fd; }
+        .sci-btn.hi-green { color: #6ee7b7; }
+        .sci-btn.hi-pink { color: #f472b6; font-style: italic; font-size: 0.85rem; }
+        .sci-btn.hi-sd { color: #fde68a; background: linear-gradient(180deg, #4b3a1c 0%, #2f230e 100%); }
+        .sci-btn.hi-mode { color: #a5f3fc; font-size: 0.62rem; letter-spacing: 0.2px; }
+
+        /* === NUMERIC KEYPAD GRID (5 cols x 4 rows) === */
+        .num-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+        .num-btn {
+            min-height: 41px;
+            border: none;
+            border-radius: 7px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.07s ease, filter 0.08s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .num-btn:active {
+            transform: translateY(2px);
+            filter: brightness(0.92);
+        }
+        .btn-digit {
+            background: linear-gradient(180deg, #f1f5f9 0%, #d8e0ea 100%);
+            color: #0f172a;
+            font-size: 1.05rem;
+            box-shadow: 0 3px 0 #7c8796;
+        }
+        .btn-op {
+            background: linear-gradient(180deg, #cbd5e1 0%, #aeb9c7 100%);
+            color: #0f172a;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 0 #5b6573;
+        }
+        .btn-delac {
+            background: linear-gradient(180deg, #f97316 0%, #c2410c 100%);
+            color: #fff;
+            font-size: 0.8rem;
+            box-shadow: 0 3px 0 #7c2d12;
+        }
+        .btn-sub {
+            background: linear-gradient(180deg, #e2e8f0 0%, #c6d0dd 100%);
+            color: #0f172a;
+            font-size: 0.78rem;
+            box-shadow: 0 3px 0 #64748b;
+        }
+        .btn-eq {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+            color: #fff;
+            font-size: 1.18rem;
+            box-shadow: 0 3px 0 #1e3a8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="calc-shell">
+        <!-- Top Bezel -->
+        <div class="top-bezel">
+            <div class="brand-left">Mr.Nasser</div>
+            <div class="bezel-right">
+                <div class="brand-right">
+                    <div class="brand-cw">CLASSWIZ</div>
+                    <div class="brand-model">fx-991EX</div>
+                </div>
+                <div class="solar-strip" aria-hidden="true"></div>
+            </div>
+        </div>
+
+        <!-- LCD Bezel -->
+        <div class="lcd-bezel">
+            <!-- COMP (Calculator) View -->
+            <div id="viewComp" class="view-pane active">
+                <div class="lcd-screen">
+                    <div class="lcd-status">
+                        <div class="status-left">
+                            <span id="badgeShift" class="lcd-badge badge-shift">S</span>
+                            <span id="badgeDR" class="lcd-badge badge-dr">D</span>
+                            <span id="badgeMode" class="lcd-badge badge-mode">COMP</span>
+                        </div>
+                        <span id="statusRight" class="status-right"></span>
+                    </div>
+                    <div id="exprLine" class="expr-line"></div>
+                    <div id="resultLine" class="result-line">0</div>
+                </div>
+
+                <!-- Definite Integral Inline Panel -->
+                <div id="panelDefInt" class="sub-panel">
+                    <div class="sub-panel-hdr">
+                        <span style="color:#6ee7b7;">∫ₐᵇ f(x) dx</span>
+                        <button class="sub-panel-close" onclick="closeSubPanels()">✕</button>
+                    </div>
+                    <div class="sub-row">
+                        <label>f(x)</label>
+                        <input id="intFunc" type="text" placeholder="x^2 + 2x">
+                    </div>
+                    <div class="sub-row">
+                        <label>a =</label>
+                        <input id="intA" type="number" step="any" value="0">
+                        <label style="min-width:22px;">b =</label>
+                        <input id="intB" type="number" step="any" value="2">
+                    </div>
+                    <button class="sub-go" onclick="calcDefIntegral()">Calculate</button>
+                </div>
+
+                <!-- Derivative at Point Inline Panel -->
+                <div id="panelDerivPt" class="sub-panel">
+                    <div class="sub-panel-hdr">
+                        <span style="color:#93c5fd;">d/dx |ₓ₌ₐ</span>
+                        <button class="sub-panel-close" onclick="closeSubPanels()">✕</button>
+                    </div>
+                    <div class="sub-row">
+                        <label>f(x)</label>
+                        <input id="derivFunc" type="text" placeholder="x^3 - 3x">
+                    </div>
+                    <div class="sub-row">
+                        <label>x =</label>
+                        <input id="derivA" type="number" step="any" value="2">
+                    </div>
+                    <button class="sub-go" style="background:linear-gradient(180deg,#0284c7,#0369a1);" onclick="calcDerivAtPoint()">Calculate</button>
+                </div>
+            </div>
+
+            <!-- GRAPH View -->
+            <div id="viewGraph" class="view-pane">
+                <div class="graph-bar">
+                    <input id="graphFunc" class="graph-in" type="text" value="x^2 - 2x - 3" placeholder="f(x)">
+                    <button class="graph-sm" style="background:#059669;" onclick="drawGraph()">Plot</button>
+                    <button class="graph-sm" onclick="zoomGraph(0.75)">+</button>
+                    <button class="graph-sm" onclick="zoomGraph(1.33)">−</button>
+                    <button class="graph-sm" onclick="resetGraph()">↺</button>
+                </div>
+                <div class="graph-wrap">
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+                <div class="vertex-bar">
+                    <span>رأس المنحنى (Vertex):</span>
+                    <span id="vertexVal" class="vertex-val">(1, -4) صغرى</span>
+                </div>
+            </div>
+
+            <!-- MATRIX View -->
+            <div id="viewMatrix" class="view-pane">
+                <div class="mat-top">
+                    <span class="mat-title">المصفوفات والمحددات</span>
+                    <div style="display:flex; gap:4px;">
+                        <button id="btnMat2" class="mat-sz-btn active" onclick="setMatSize(2)">2×2</button>
+                        <button id="btnMat3" class="mat-sz-btn" onclick="setMatSize(3)">3×3</button>
+                    </div>
+                </div>
+                <div class="mat-pair">
+                    <div class="mat-card">
+                        <div class="mat-card-lbl" style="color:#38bdf8;">A</div>
+                        <div id="matA" class="mat-grid-in"></div>
+                    </div>
+                    <div class="mat-card">
+                        <div class="mat-card-lbl" style="color:#34d399;">B</div>
+                        <div id="matB" class="mat-grid-in"></div>
+                    </div>
+                </div>
+                <div class="mat-ops">
+                    <button class="mat-op gold" onclick="matOp('detA')">det(A)</button>
+                    <button class="mat-op gold" onclick="matOp('detB')">det(B)</button>
+                    <button class="mat-op" onclick="matOp('add')">A+B</button>
+                    <button class="mat-op" onclick="matOp('sub')">A−B</button>
+                    <button class="mat-op" onclick="matOp('mul')">A×B</button>
+                    <button class="mat-op blue" onclick="matOp('invA')">A⁻¹</button>
+                    <button class="mat-op" style="color:#38bdf8;" onclick="matOp('transA')">Aᵀ</button>
+                    <button class="mat-op sd" onclick="toggleMatSD()">S⇔D</button>
+                </div>
+                <div class="mat-lcd">
+                    <div id="matResLbl" class="mat-res-lbl">Result:</div>
+                    <div id="matResOut" style="font-size:0.84rem; font-weight:800;">—</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Row (Matches Real Casio fx-991EX) -->
+        <div class="control-row">
+            <div class="ctrl-pair">
+                <div class="round-wrap">
+                    <span class="round-lbl lbl-gold">SHIFT</span>
+                    <button id="btnShift" class="round-btn" onclick="toggleShift()" aria-label="SHIFT"></button>
+                </div>
+                <div class="round-wrap">
+                    <span class="round-lbl lbl-cyan">D / R</span>
+                    <button class="round-btn" onclick="toggleAngle()" aria-label="DEG RAD"></button>
+                </div>
+            </div>
+
+            <div class="dpad" aria-label="REPLAY D-Pad">
+                <div class="dpad-inner">
+                    <span class="dpad-txt">REPLAY</span>
+                    <button class="dpad-arrow dp-up" onclick="dpad('up')" aria-label="Up">▲</button>
+                    <button class="dpad-arrow dp-down" onclick="dpad('down')" aria-label="Down">▼</button>
+                    <button class="dpad-arrow dp-left" onclick="dpad('left')" aria-label="Left">◄</button>
+                    <button class="dpad-arrow dp-right" onclick="dpad('right')" aria-label="Right">►</button>
+                </div>
+            </div>
+
+            <div class="ctrl-pair">
+                <div class="round-wrap">
+                    <span class="round-lbl lbl-silver">MODE</span>
+                    <button class="round-btn" onclick="cycleMode()" aria-label="MODE"></button>
+                </div>
+                <div class="round-wrap">
+                    <span class="round-lbl lbl-silver">ON</span>
+                    <button class="round-btn" onclick="clearAll()" aria-label="ON"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scientific Function Grid (6 cols x 4 rows — NO duplicates) -->
+        <div class="sci-grid">
+            <!-- Row 1 -->
+            <div class="key-cell">
+                <span class="key-hint">∫ₐᵇ</span>
+                <button class="sci-btn hi-green" onclick="keyIntegral()">∫ dx</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">d/dx|ₐ</span>
+                <button class="sci-btn hi-blue" onclick="keyDeriv()">d/dx</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">x!</span>
+                <button class="sci-btn" onclick="shiftTok('^-1', '!')">x⁻¹</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">10ˣ</span>
+                <button class="sci-btn" onclick="shiftTok('log(', '10^(')">log</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">eˣ</span>
+                <button class="sci-btn" onclick="shiftTok('ln(', 'exp(')">ln</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn hi-blue" onclick="insertFrac()">□/□</button>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="key-cell">
+                <span class="key-hint">∛</span>
+                <button class="sci-btn" onclick="shiftTok('sqrt(', 'cbrt(')">√</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">x³</span>
+                <button class="sci-btn" onclick="shiftTok('^2', '^3')">x²</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">ⁿ√</span>
+                <button class="sci-btn" onclick="shiftTok('^', '^(1/')">xⁿ</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn" onclick="insertTok('(')">(</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn" onclick="insertTok(')')">)</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn hi-sd" onclick="toggleSD()">S⇔D</button>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="key-cell">
+                <span class="key-hint">sin⁻¹</span>
+                <button class="sci-btn" onclick="shiftTok('sin(', 'asin(')">sin</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">cos⁻¹</span>
+                <button class="sci-btn" onclick="shiftTok('cos(', 'acos(')">cos</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">tan⁻¹</span>
+                <button class="sci-btn" onclick="shiftTok('tan(', 'atan(')">tan</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn" onclick="insertTok('csc(')">csc</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn" onclick="insertTok('sec(')">sec</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn" onclick="insertTok('cot(')">cot</button>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn hi-pink" onclick="insertTok('x')">x</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint">e</span>
+                <button class="sci-btn" onclick="shiftTok('pi', 'e')">π</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn" onclick="insertTok('-')">(−)</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn" onclick="insertTok('%')">%</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn hi-mode" onclick="setMode('graph')">GRAPH</button>
+            </div>
+            <div class="key-cell">
+                <span class="key-hint"></span>
+                <button class="sci-btn hi-mode" onclick="setMode('matrix')">MAT</button>
+            </div>
+        </div>
+
+        <!-- Numeric Keypad Grid (5 cols x 4 rows) -->
+        <div class="num-grid">
+            <button class="num-btn btn-digit" onclick="insertTok('7')">7</button>
+            <button class="num-btn btn-digit" onclick="insertTok('8')">8</button>
+            <button class="num-btn btn-digit" onclick="insertTok('9')">9</button>
+            <button class="num-btn btn-delac" onclick="delChar()">DEL</button>
+            <button class="num-btn btn-delac" onclick="clearAll()">AC</button>
+
+            <button class="num-btn btn-digit" onclick="insertTok('4')">4</button>
+            <button class="num-btn btn-digit" onclick="insertTok('5')">5</button>
+            <button class="num-btn btn-digit" onclick="insertTok('6')">6</button>
+            <button class="num-btn btn-op" onclick="insertTok('*')">×</button>
+            <button class="num-btn btn-op" onclick="insertTok('/')">÷</button>
+
+            <button class="num-btn btn-digit" onclick="insertTok('1')">1</button>
+            <button class="num-btn btn-digit" onclick="insertTok('2')">2</button>
+            <button class="num-btn btn-digit" onclick="insertTok('3')">3</button>
+            <button class="num-btn btn-op" onclick="insertTok('+')">+</button>
+            <button class="num-btn btn-op" onclick="insertTok('-')">−</button>
+
+            <button class="num-btn btn-digit" onclick="insertTok('0')">0</button>
+            <button class="num-btn btn-digit" onclick="insertTok('.')">.</button>
+            <button class="num-btn btn-sub" onclick="insertTok('*10^(')">×10ˣ</button>
+            <button class="num-btn btn-sub" onclick="insertTok(lastAns)">Ans</button>
+            <button class="num-btn btn-eq" onclick="evaluateMain()">=</button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           Mr.Nasser - ClassWiz fx-991EX Engine (Zero Dependencies)
+           ========================================================= */
+        let rawExpr = '';
+        let cursorPos = 0;
+        let history = [];
+        let histIdx = -1;
+        let lastAns = '0';
+        let lastNum = null;
+        let showFrac = false;
+        let angleMode = 'DEG';
+        let shiftOn = false;
+        let mode = 'comp'; // 'comp' | 'graph' | 'matrix'
+
+        // Graph state
+        let gScale = 24, gOffX = 0, gOffY = 0;
+
+        // Matrix state
+        let matSize = 2, matFrac = true, lastMatRes = null, lastMatLbl = 'Result:';
+
+        /* === LCD HELPERS === */
+        function setStatus(txt) {
+            document.getElementById('statusRight').textContent = txt;
+        }
+        function setResult(html, isErr = false) {
+            const el = document.getElementById('resultLine');
+            el.innerHTML = html;
+            el.classList.toggle('result-error', isErr);
+        }
+
+        function formatMathHTML(str) {
+            if (!str) return '';
+            let h = str
+                .replace(/\*/g, '×')
+                .replace(/\bpi\b/g, 'π')
+                .replace(/sqrt\(/g, '√(')
+                .replace(/cbrt\(/g, '∛(')
+                .replace(/asin\(/g, 'sin<sup>−1</sup>(')
+                .replace(/acos\(/g, 'cos<sup>−1</sup>(')
+                .replace(/atan\(/g, 'tan<sup>−1</sup>(')
+                .replace(/exp\(/g, 'e<sup>(');
+            // Stacked vertical fractions
+            h = h.replace(/(\d+|[a-zA-Z0-9^]+)\/(\d+|[a-zA-Z0-9^]+)/g,
+                '<span class="v-frac"><span class="v-num">$1</span><span class="v-den">$2</span></span>');
+            h = h.replace(/\//g, '÷');
+            // Superscripts for exponents (including x^2, x^3, x^10)
+            h = h.replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>');
+            h = h.replace(/\^([\-+]?[0-9a-zA-Z]+)/g, '<sup>$1</sup>');
+            return h;
+        }
+
+        function renderExpr() {
+            const el = document.getElementById('exprLine');
+            const marker = '@@CUR@@';
+            const combined = rawExpr.slice(0, cursorPos) + marker + rawExpr.slice(cursorPos);
+            el.innerHTML = formatMathHTML(combined).replace(marker, '<span class="expr-cursor"></span>');
+        }
+
+        /* === MODE & CONTROL ROW === */
+        function setMode(m) {
+            mode = m;
+            document.getElementById('viewComp').classList.toggle('active', m === 'comp');
+            document.getElementById('viewGraph').classList.toggle('active', m === 'graph');
+            document.getElementById('viewMatrix').classList.toggle('active', m === 'matrix');
+            document.getElementById('badgeMode').textContent = m.toUpperCase();
+            if (m === 'graph') {
+                if (rawExpr && /\bx\b/i.test(rawExpr)) document.getElementById('graphFunc').value = rawExpr;
+                setTimeout(drawGraph, 20);
+            } else if (m === 'matrix') {
+                renderMatInputs();
+            }
+        }
+        function cycleMode() {
+            const order = ['comp', 'graph', 'matrix'];
+            setMode(order[(order.indexOf(mode) + 1) % order.length]);
+        }
+        function toggleShift() {
+            shiftOn = !shiftOn;
+            document.getElementById('badgeShift').classList.toggle('active', shiftOn);
+            document.getElementById('btnShift').classList.toggle('shift-active', shiftOn);
+        }
+        function offShift() {
+            shiftOn = false;
+            document.getElementById('badgeShift').classList.remove('active');
+            document.getElementById('btnShift').classList.remove('shift-active');
+        }
+        function toggleAngle() {
+            angleMode = angleMode === 'DEG' ? 'RAD' : 'DEG';
+            document.getElementById('badgeDR').textContent = angleMode === 'DEG' ? 'D' : 'R';
+            setStatus(angleMode);
+        }
+        function closeSubPanels() {
+            document.getElementById('panelDefInt').classList.remove('open');
+            document.getElementById('panelDerivPt').classList.remove('open');
+        }
+
+        /* === 4-WAY REPLAY D-PAD === */
+        function dpad(dir) {
+            if (mode === 'comp') {
+                if (dir === 'left' && cursorPos > 0) { cursorPos--; renderExpr(); }
+                else if (dir === 'right' && cursorPos < rawExpr.length) { cursorPos++; renderExpr(); }
+                else if (dir === 'up') {
+                    if (!history.length) return;
+                    histIdx = histIdx === -1 ? history.length - 1 : Math.max(0, histIdx - 1);
+                    rawExpr = history[histIdx].e;
+                    cursorPos = rawExpr.length;
+                    renderExpr();
+                    setResult(history[histIdx].r, false);
+                    setStatus(`${histIdx + 1}/${history.length}`);
+                } else if (dir === 'down') {
+                    if (histIdx === -1) return;
+                    if (histIdx < history.length - 1) {
+                        histIdx++;
+                        rawExpr = history[histIdx].e;
+                        cursorPos = rawExpr.length;
+                        renderExpr();
+                        setResult(history[histIdx].r, false);
+                        setStatus(`${histIdx + 1}/${history.length}`);
+                    } else {
+                        histIdx = -1; rawExpr = ''; cursorPos = 0;
+                        renderExpr(); setResult('0', false); setStatus('');
+                    }
+                }
+            } else if (mode === 'graph') {
+                const s = 18;
+                if (dir === 'left') gOffX += s;
+                else if (dir === 'right') gOffX -= s;
+                else if (dir === 'up') gOffY += s;
+                else if (dir === 'down') gOffY -= s;
+                drawGraph();
+            } else if (mode === 'matrix') {
+                const inputs = Array.from(document.querySelectorAll('#viewMatrix input.mat-cell'));
+                if (!inputs.length) return;
+                const i = inputs.indexOf(document.activeElement);
+                let next = i === -1 ? 0 : i;
+                if (dir === 'right') next = (i + 1) % inputs.length;
+                else if (dir === 'left') next = (i - 1 + inputs.length) % inputs.length;
+                else if (dir === 'down') next = (i + matSize) % inputs.length;
+                else if (dir === 'up') next = (i - matSize + inputs.length) % inputs.length;
+                inputs[next].focus();
+                inputs[next].select();
+            }
+        }
+
+        /* === INPUT === */
+        function insertTok(tok) {
+            if (mode !== 'comp') setMode('comp');
+            rawExpr = rawExpr.slice(0, cursorPos) + tok + rawExpr.slice(cursorPos);
+            cursorPos += tok.length;
+            renderExpr();
+            if (shiftOn) offShift();
+        }
+        function shiftTok(normal, shifted) {
+            insertTok(shiftOn ? shifted : normal);
+        }
+        function insertFrac() {
+            insertTok(rawExpr ? '/' : '1/');
+        }
+        function delChar() {
+            if (cursorPos > 0) {
+                rawExpr = rawExpr.slice(0, cursorPos - 1) + rawExpr.slice(cursorPos);
+                cursorPos--;
+                renderExpr();
+            }
+        }
+        function clearAll() {
+            rawExpr = ''; cursorPos = 0; histIdx = -1; lastNum = null; showFrac = false;
+            closeSubPanels(); offShift(); renderExpr(); setResult('0', false); setStatus('');
+        }
+
+        /* === RATIONAL / FRACTION ENGINE === */
+        function gcd(a, b) {
+            a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+            while (b) { const t = b; b = a % b; a = t; }
+            return a || 1;
+        }
+        function toFrac(val, maxDen = 1000) {
+            if (!isFinite(val)) return null;
+            if (Math.abs(val) < 1e-10) return { n: 0, d: 1 };
+            const sign = val < 0 ? -1 : 1;
+            const x = Math.abs(val);
+            if (Math.abs(x - Math.round(x)) < 1e-9) return { n: sign * Math.round(x), d: 1 };
+            let bestN = 1, bestD = 1, bestErr = Math.abs(x - 1);
+            for (let d = 1; d <= maxDen; d++) {
+                const n = Math.round(x * d);
+                const err = Math.abs(x - n / d);
+                if (err < bestErr) { bestErr = err; bestN = n; bestD = d; if (err < 1e-9) break; }
+            }
+            if (bestErr > 1e-6) return null;
+            const g = gcd(bestN, bestD);
+            return { n: sign * (bestN / g), d: bestD / g };
+        }
+        function fmtSD(val, asFrac) {
+            if (!isFinite(val)) return 'Math ERROR';
+            if (Math.abs(val) < 1e-11) val = 0;
+            if (asFrac) {
+                const f = toFrac(val);
+                if (f && f.d > 1) {
+                    const s = f.n < 0 ? '−' : '';
+                    return `${s}<span class="v-frac"><span class="v-num">${Math.abs(f.n)}</span><span class="v-den">${f.d}</span></span>`;
+                }
+            }
+            return Number(val.toFixed(8)).toString();
+        }
+        function toggleSD() {
+            if (lastNum === null) return;
+            showFrac = !showFrac;
+            setResult(fmtSD(lastNum, showFrac), false);
+        }
+
+        /* === SAFE MATH EVALUATOR === */
+        function fact(n) {
+            n = Math.floor(n);
+            if (n < 0 || n > 170) return NaN;
+            let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
+        }
+        function evalAt(expr, xVal) {
+            const toRad = angleMode === 'DEG' ? Math.PI / 180 : 1;
+            const fromRad = angleMode === 'DEG' ? 180 / Math.PI : 1;
+            const scope = {
+                x: xVal, pi: Math.PI, e: Math.E,
+                sin: v => Math.sin(v * toRad),
+                cos: v => Math.cos(v * toRad),
+                tan: v => Math.tan(v * toRad),
+                csc: v => 1 / Math.sin(v * toRad),
+                sec: v => 1 / Math.cos(v * toRad),
+                cot: v => 1 / Math.tan(v * toRad),
+                asin: v => Math.asin(v) * fromRad,
+                acos: v => Math.acos(v) * fromRad,
+                atan: v => Math.atan(v) * fromRad,
+                sqrt: Math.sqrt, cbrt: Math.cbrt,
+                log: Math.log10, ln: Math.log, exp: Math.exp,
+                abs: Math.abs, fact
+            };
+            let s = expr.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/π/g, 'pi').replace(/\s+/g, '');
+            s = s.replace(/(\d+)!/g, 'fact($1)');
+            s = s.replace(/(\d+(?:\.\d+)?)%/g, '($1/100)');
+            s = s.replace(/(\d)(x|pi|\()/gi, '$1*$2');
+            s = s.replace(/(\))(x|\d|\()/gi, '$1*$2');
+            s = s.replace(/\^/g, '**');
+            const fn = new Function('scope', `with(scope){ return (${s}); }`);
+            const r = fn(scope);
+            if (typeof r !== 'number' || !isFinite(r)) throw new Error('Math ERROR');
+            return r;
+        }
+
+        function evaluateMain() {
+            if (mode !== 'comp') return;
+            closeSubPanels();
+            const expr = rawExpr.trim();
+            if (!expr) return;
+            if (/\bx\b/i.test(expr)) {
+                setMode('graph');
+                return;
+            }
+            try {
+                const v = evalAt(expr, 0);
+                lastNum = v;
+                showFrac = false;
+                lastAns = Number(v.toFixed(8)).toString();
+                const resHTML = fmtSD(v, false);
+                setResult(resHTML, false);
+                history.push({ e: expr, r: resHTML });
+                if (history.length > 30) history.shift();
+                histIdx = -1;
+                setStatus('S⇔D');
+            } catch {
+                setResult('Math ERROR', true);
+            }
+        }
+
+        /* === SYMBOLIC CALCULUS === */
+        function parsePoly(expr) {
+            let s = expr.replace(/\s+/g, '').replace(/×/g, '*').replace(/−/g, '-');
+            s = s.replace(/(?<!\^)-/g, '+-');
+            const parts = s.split('+').filter(Boolean);
+            const terms = [];
+            for (const p of parts) {
+                const m = p.match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)?\*?x(?:\^([+-]?\d+))?$/i);
+                if (m) {
+                    const c = m[1];
+                    const coeff = (c === undefined || c === '' || c === '+') ? 1 : (c === '-' ? -1 : parseFloat(c));
+                    const exp = m[2] !== undefined ? parseInt(m[2], 10) : 1;
+                    if (isNaN(coeff) || isNaN(exp)) return null;
+                    terms.push({ coeff, exp });
+                } else if (/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(p)) {
+                    terms.push({ coeff: parseFloat(p), exp: 0 });
+                } else return null;
+            }
+            return terms.length ? terms : null;
+        }
+        function polyHTML(terms, addC = false) {
+            const nz = terms.filter(t => Math.abs(t.coeff) > 1e-10);
+            if (!nz.length) return addC ? 'C' : '0';
+            let out = '';
+            nz.forEach((t, i) => {
+                const sign = t.coeff < 0 ? (i === 0 ? '−' : ' − ') : (i === 0 ? '' : ' + ');
+                const a = Math.abs(t.coeff);
+                const f = toFrac(a);
+                const cH = (t.exp !== 0 && Math.abs(a - 1) < 1e-9) ? '' :
+                    (f && f.d > 1 ? `<span class="v-frac"><span class="v-num">${f.n}</span><span class="v-den">${f.d}</span></span>` : Number(a.toFixed(4)).toString());
+                const xH = t.exp === 0 ? '' : (t.exp === 1 ? 'x' : `x<sup>${t.exp}</sup>`);
+                out += `${sign}${cH}${xH}`;
+            });
+            return addC ? `${out} + C` : out;
+        }
+
+        function keyDeriv() {
+            if (shiftOn) {
+                offShift(); closeSubPanels();
+                document.getElementById('derivFunc').value = rawExpr || 'x^2';
+                document.getElementById('panelDerivPt').classList.add('open');
+                return;
+            }
+            closeSubPanels();
+            const expr = rawExpr.trim();
+            if (!expr) return;
+            const c = expr.replace(/\s+/g, '').toLowerCase();
+            if (c === 'sin(x)') { setResult('cos(x)'); setStatus('d/dx'); return; }
+            if (c === 'cos(x)') { setResult('−sin(x)'); setStatus('d/dx'); return; }
+            if (c === 'tan(x)') { setResult('sec<sup>2</sup>(x)'); setStatus('d/dx'); return; }
+            if (c === 'ln(x)')  { setResult('<span class="v-frac"><span class="v-num">1</span><span class="v-den">x</span></span>'); setStatus('d/dx'); return; }
+            if (c === 'exp(x)' || c === 'e^x') { setResult('e<sup>x</sup>'); setStatus('d/dx'); return; }
+            const p = parsePoly(expr);
+            if (!p) { setResult('Use d/dx|ₐ', true); return; }
+            lastNum = null;
+            setResult(polyHTML(p.map(t => ({ coeff: t.coeff * t.exp, exp: t.exp - 1 })).filter(t => t.exp >= 0)), false);
+            setStatus('d/dx');
+        }
+        function keyIntegral() {
+            if (shiftOn) {
+                offShift(); closeSubPanels();
+                document.getElementById('intFunc').value = rawExpr || 'x^2';
+                document.getElementById('panelDefInt').classList.add('open');
+                return;
+            }
+            closeSubPanels();
+            const expr = rawExpr.trim();
+            if (!expr) return;
+            const c = expr.replace(/\s+/g, '').toLowerCase();
+            if (c === 'sin(x)') { setResult('−cos(x) + C'); setStatus('∫ dx'); return; }
+            if (c === 'cos(x)') { setResult('sin(x) + C'); setStatus('∫ dx'); return; }
+            if (c === 'exp(x)' || c === 'e^x') { setResult('e<sup>x</sup> + C'); setStatus('∫ dx'); return; }
+            const p = parsePoly(expr);
+            if (!p) { setResult('Math ERROR', true); return; }
+            lastNum = null;
+            setResult(polyHTML(p.map(t => ({ coeff: t.coeff / (t.exp + 1), exp: t.exp + 1 })), true), false);
+            setStatus('∫ dx');
+        }
+        function calcDerivAtPoint() {
+            const f = document.getElementById('derivFunc').value.trim();
+            const a = parseFloat(document.getElementById('derivA').value);
+            if (!f || isNaN(a)) return;
+            try {
+                const h = 1e-5;
+                const d = (evalAt(f, a + h) - evalAt(f, a - h)) / (2 * h);
+                lastNum = d; showFrac = false;
+                lastAns = Number(d.toFixed(6)).toString();
+                setResult(fmtSD(d, false), false);
+                setStatus(`d/dx|x=${a}`);
+                closeSubPanels();
+            } catch { setResult('Math ERROR', true); }
+        }
+        function calcDefIntegral() {
+            const f = document.getElementById('intFunc').value.trim();
+            const a = parseFloat(document.getElementById('intA').value);
+            const b = parseFloat(document.getElementById('intB').value);
+            if (!f || isNaN(a) || isNaN(b)) return;
+            try {
+                const n = 200, h = (b - a) / n;
+                let s = evalAt(f, a) + evalAt(f, b);
+                for (let i = 1; i < n; i++) s += (i % 2 === 0 ? 2 : 4) * evalAt(f, a + i * h);
+                const v = (h / 3) * s;
+                lastNum = v; showFrac = false;
+                lastAns = Number(v.toFixed(6)).toString();
+                setResult(fmtSD(v, false), false);
+                setStatus(`∫[${a},${b}]`);
+                closeSubPanels();
+            } catch { setResult('Math ERROR', true); }
+        }
+
+        /* === GRAPHING WITH VERTEX DETECTION === */
+        function zoomGraph(f) { gScale = Math.max(8, Math.min(120, gScale / f)); drawGraph(); }
+        function resetGraph() { gScale = 24; gOffX = 0; gOffY = 0; drawGraph(); }
+        function drawGraph() {
+            const cv = document.getElementById('graphCanvas');
+            if (!cv) return;
+            const w = Math.max(220, Math.floor(cv.getBoundingClientRect().width || 350));
+            const h = 205;
+            cv.width = w; cv.height = h;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, w, h);
+            const cx = w / 2 + gOffX, cy = h / 2 + gOffY;
+
+            ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.beginPath();
+            for (let x = cx % gScale; x < w; x += gScale) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+            for (let y = cy % gScale; y < h; y += gScale) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+            ctx.stroke();
+
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5; ctx.beginPath();
+            ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.stroke();
+
+            const f = document.getElementById('graphFunc').value.trim();
+            if (!f) return;
+            ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2.2; ctx.beginPath();
+            let first = true; const pts = [];
+            for (let px = 0; px <= w; px += 2) {
+                const x = (px - cx) / gScale;
+                try {
+                    const y = evalAt(f, x), py = cy - y * gScale;
+                    if (isFinite(y) && Math.abs(py) < 2000) {
+                        pts.push({ x, y, px, py });
+                        if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+                    } else first = true;
+                } catch { first = true; }
+            }
+            ctx.stroke();
+
+            let vtx = null, vType = '';
+            for (let i = 1; i < pts.length - 1; i++) {
+                const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+                if (p1.y <= p0.y && p1.y <= p2.y && (p1.y < p0.y || p1.y < p2.y)) { vtx = p1; vType = 'صغرى'; break; }
+                if (p1.y >= p0.y && p1.y >= p2.y && (p1.y > p0.y || p1.y > p2.y)) { vtx = p1; vType = 'عظمى'; break; }
+            }
+            const lbl = document.getElementById('vertexVal');
+            if (vtx) {
+                ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(vtx.px, vtx.py, 5, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+                lbl.textContent = `(${Number(vtx.x.toFixed(2))}, ${Number(vtx.y.toFixed(2))}) ${vType}`;
+            } else lbl.textContent = 'لا يوجد رأس ظاهر';
+        }
+
+        /* === MATRIX & DETERMINANT ENGINE === */
+        function setMatSize(n) {
+            matSize = n;
+            document.getElementById('btnMat2').classList.toggle('active', n === 2);
+            document.getElementById('btnMat3').classList.toggle('active', n === 3);
+            renderMatInputs();
+        }
+        function renderMatInputs() {
+            const cA = document.getElementById('matA'), cB = document.getElementById('matB');
+            cA.style.gridTemplateColumns = `repeat(${matSize}, 1fr)`;
+            cB.style.gridTemplateColumns = `repeat(${matSize}, 1fr)`;
+            const dA = matSize === 2 ? [1,2,3,4] : [1,2,0,0,1,3,2,-1,1];
+            const dB = matSize === 2 ? [2,0,1,3] : [2,1,0,1,0,2,0,3,1];
+            let hA = '', hB = '';
+            for (let i = 0; i < matSize * matSize; i++) {
+                hA += `<input id="mA_${i}" class="mat-cell" type="number" step="any" value="${dA[i] ?? 0}">`;
+                hB += `<input id="mB_${i}" class="mat-cell" type="number" step="any" value="${dB[i] ?? 0}">`;
+            }
+            cA.innerHTML = hA; cB.innerHTML = hB;
+        }
+        function readM(p) {
+            const M = [];
+            for (let r = 0; r < matSize; r++) {
+                const row = [];
+                for (let c = 0; c < matSize; c++) {
+                    const v = parseFloat(document.getElementById(`${p}_${r * matSize + c}`).value);
+                    row.push(isNaN(v) ? 0 : v);
+                }
+                M.push(row);
+            }
+            return M;
+        }
+        function detM(M) {
+            if (M.length === 2) return M[0][0]*M[1][1] - M[0][1]*M[1][0];
+            return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])
+                 - M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])
+                 + M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);
+        }
+        function invM(M) {
+            const d = detM(M);
+            if (Math.abs(d) < 1e-10) return null;
+            if (M.length === 2) return [[M[1][1]/d, -M[0][1]/d], [-M[1][0]/d, M[0][0]/d]];
+            const C = [[0,0,0],[0,0,0],[0,0,0]];
+            for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+                const sub = [];
+                for (let sr = 0; sr < 3; sr++) if (sr !== r) {
+                    const row = [];
+                    for (let sc = 0; sc < 3; sc++) if (sc !== c) row.push(M[sr][sc]);
+                    sub.push(row);
+                }
+                C[c][r] = ((r + c) % 2 === 0 ? 1 : -1) * (sub[0][0]*sub[1][1] - sub[0][1]*sub[1][0]) / d;
+            }
+            return C;
+        }
+        function renderMatRes() {
+            document.getElementById('matResLbl').textContent = lastMatLbl;
+            const out = document.getElementById('matResOut');
+            if (typeof lastMatRes === 'number') out.innerHTML = fmtSD(lastMatRes, matFrac);
+            else if (Array.isArray(lastMatRes)) {
+                const cols = lastMatRes[0].length;
+                let cells = '';
+                for (const row of lastMatRes) for (const v of row) cells += `<div>${fmtSD(v, matFrac)}</div>`;
+                out.innerHTML = `<div class="mat-bracket"><div class="mat-grid-out" style="grid-template-columns:repeat(${cols}, auto);">${cells}</div></div>`;
+            } else out.innerHTML = lastMatRes;
+        }
+        function toggleMatSD() { if (lastMatRes !== null) { matFrac = !matFrac; renderMatRes(); } }
+        function matOp(op) {
+            const A = readM('mA'), B = readM('mB'), n = matSize;
+            if (op === 'detA') { lastMatLbl = 'det(A) ='; lastMatRes = detM(A); }
+            else if (op === 'detB') { lastMatLbl = 'det(B) ='; lastMatRes = detM(B); }
+            else if (op === 'add') { lastMatLbl = 'A + B ='; lastMatRes = A.map((r,i)=>r.map((v,j)=>v+B[i][j])); }
+            else if (op === 'sub') { lastMatLbl = 'A − B ='; lastMatRes = A.map((r,i)=>r.map((v,j)=>v-B[i][j])); }
+            else if (op === 'mul') {
+                lastMatLbl = 'A × B =';
+                const R = Array.from({length:n}, ()=>Array(n).fill(0));
+                for (let i=0;i<n;i++) for (let j=0;j<n;j++) for (let k=0;k<n;k++) R[i][j]+=A[i][k]*B[k][j];
+                lastMatRes = R;
+            } else if (op === 'transA') { lastMatLbl = 'Aᵀ ='; lastMatRes = A[0].map((_,c)=>A.map(r=>r[c])); }
+            else if (op === 'invA') {
+                lastMatLbl = 'A⁻¹ =';
+                const inv = invM(A);
+                lastMatRes = inv ? inv : '<span style="color:#991b1b;">Math ERROR (det=0)</span>';
+            }
+            renderMatRes();
+        }
+
+        /* === INIT === */
+        window.onload = function () {
+            renderExpr();
+            renderMatInputs();
+        };
+    </script>
+</body>
+</html>
